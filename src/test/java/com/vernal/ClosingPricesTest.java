@@ -26,4 +26,22 @@ class ClosingPricesTest {
 
         assertThat(actual).isEqualTo(expected);
     }
+
+    @Test
+    void should_count_calendar_months_back_from_a_leap_day() {
+        LocalDate leapDay = LocalDate.of(2028, 2, 29);
+        LocalDate friday = LocalDate.of(2027, 2, 26);
+        LocalDate monday = LocalDate.of(2027, 3, 1);
+        Price fridayPrice = new Price(new BigDecimal("200.00"));
+        Price mondayPrice = new Price(new BigDecimal("205.00"));
+        ClosingPrice fridayClosing = new ClosingPrice(friday, fridayPrice);
+        ClosingPrice mondayClosing = new ClosingPrice(monday, mondayPrice);
+        List<ClosingPrice> all = List.of(fridayClosing, mondayClosing);
+        ClosingPrices closingPrices = new ClosingPrices(all);
+        PriceTwelveMonthsAgo expected = new PriceTwelveMonthsAgo(fridayPrice);
+
+        PriceTwelveMonthsAgo actual = closingPrices.twelveMonthsBefore(leapDay);
+
+        assertThat(actual).isEqualTo(expected);
+    }
 }
