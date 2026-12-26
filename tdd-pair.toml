@@ -1,0 +1,41 @@
+# Configuration for the tdd-pair skill. Every command an agent runs during a run comes from here.
+
+[project]
+rules = [".rules/project.md", ".rules/tdd.md", ".rules/testing.md", ".rules/code-style.md"]
+command_timeout_s = 600
+
+[project.commit_message]
+max_length = 110
+forbid = ["Co-Authored-By", "Claude", "Mistral", "Generated", "assistant"]
+ascii_only = true
+
+# Unit tests. The method name in the test list is the Java method name.
+[stacks.unit]
+workdir = "."
+rules = ".rules/code-style.md"
+test_globs = ["src/test/**", "varar/**"]
+single_test = "./mvnw -B test -Dtest='{class}#{method}'"
+related = ""
+typecheck = ""                       # the compiler runs with the tests
+whole_suite = "./mvnw -B test"
+failure_location = '\((?P<file>[A-Za-z0-9_]+Test\.java):(?P<line>\d+)\)'
+failed_tests = '^\[ERROR\]   (?P<test>\w+Test\.[^:»]+?)(?=:\d| »)'
+# Surefire is green when a misspelled method matches nothing, so a pass counts only when a test in the class ran.
+ran_test = 'Tests run: [1-9]\d*, Failures: 0, Errors: 0, .* in \S*\b{class}$'
+mutation = ""                        # PIT is not set up
+coverage = ""                        # JaCoCo is not set up
+
+# Oaths. The file in the test list is the Markdown file. Varar cannot run one example, so all of them run.
+[stacks.oaths]
+workdir = "."
+rules = ".rules/testing.md"
+test_globs = ["src/test/**", "varar/**"]
+single_test = "./mvnw -B test -Dtest=RunVararTest"
+related = ""
+typecheck = ""
+whole_suite = "./mvnw -B test"
+failure_location = '\((?P<file>varar/\S+\.md):(?P<line>\d+)\)'
+failed_tests = '^\[ERROR\]   (?P<test>\w+Test\.[^:»]+?)(?=:\d| »)'
+ran_test = 'Tests run: [1-9]\d*, Failures: 0, Errors: 0, .* in varar\.RunVararTest$'
+mutation = ""
+coverage = ""
