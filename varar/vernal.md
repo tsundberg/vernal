@@ -17,7 +17,10 @@ Vernal selects candidates from the **OMX Stockholm 30** index, excluding compani
 
 ## 2. 12–1 Momentum Calculation
 
-To avoid short-term mean-reversion pullbacks, momentum is measured as the percentage return, dividends included, from **12 months ago to 1 month ago**. The price 1 or 12 months ago is the last closing price on or before the same calendar date. How the prices are found and the dividends are added is described in [Prices and dividends](prices.md). Today's price is used only to calculate share quantities and order amounts, never for ranking.
+To avoid short-term mean-reversion pullbacks, momentum is measured as the percentage return, dividends included, from **12 months ago to 1 month ago**.
+The price 1 or 12 months ago is the last closing price on or before the same calendar date.
+How the prices are found and the dividends are added is described in [Prices and dividends](prices.md).
+Today's price is used only to calculate share quantities and order amounts, never for ranking.
 
 A stock with a closing price of 100.00 SEK 12 months ago and 135.00 SEK 1 month ago has a 12–1 momentum of 35.00 %.
 
@@ -25,14 +28,17 @@ A stock with a closing price of 200.00 SEK 12 months ago, 220.00 SEK 1 month ago
 
 ## 3. Portfolio Rebalancing Rules
 
-At each annual review, all eligible Swedish OMXS30 stocks are ranked descending by 12–1 momentum and the **top 10 stocks** are selected. Total capital is distributed equally across these 10 positions.
+At each annual review, all eligible Swedish OMXS30 stocks are ranked descending by 12–1 momentum and the **top 10 stocks** are selected.
+Total capital is distributed equally across these 10 positions.
 
 * **Sell rule:** Existing holdings that drop out of the top 10 are sold completely.
-* **Buy and top-up rule:** New entrants to the top 10 are bought up to the target allocation. Existing holdings remaining in the top 10 are topped up if their current market value is below the target allocation.
+* **Buy and top-up rule:** New entrants to the top 10 are bought up to the target allocation.
+  Existing holdings remaining in the top 10 are topped up if their current market value is below the target allocation.
 * **Hold rule:** Existing holdings remaining in the top 10 whose current market value already equals or exceeds the target allocation are left untouched without trimming excess shares.
 * **Rounding rule:** Share quantities to buy are always rounded down (`floor`) to whole shares so order costs never exceed available cash.
 
-The current portfolio holds 100 shares of VOLV-B.ST priced at 300.00 SEK and 50 shares of ERIC-B.ST priced at 80.00 SEK, with a new cash deposit of 66000.00 SEK. VOLV-B.ST remains in the top 10 while ERIC-B.ST drops out of the top 10.
+The current portfolio holds 100 shares of VOLV-B.ST priced at 300.00 SEK and 50 shares of ERIC-B.ST priced at 80.00 SEK, with a new cash deposit of 66000.00 SEK.
+VOLV-B.ST remains in the top 10 while ERIC-B.ST drops out of the top 10.
 
 The retained holdings value is 30000.00 SEK, the sell proceeds are 4000.00 SEK, the total portfolio value is 100000.00 SEK, and the target allocation per stock across 10 positions is 10000.00 SEK.
 
@@ -51,7 +57,8 @@ For any stock eligible to be bought or topped up, the shortfall is calculated as
 
 ## 5. CSV Input Parsing
 
-Vernal reads current holdings from a CSV file with columns `ticker` and `shares`. If the file is missing or contains only the header row, Vernal treats the account as empty with 0.00 SEK in existing holdings.
+Vernal reads current holdings from a CSV file with columns `ticker` and `shares`.
+If the file is missing or contains only the header row, Vernal treats the account as empty with 0.00 SEK in existing holdings.
 
 Loading holdings from CSV:
 ```csv
