@@ -21,6 +21,8 @@ To avoid short-term mean-reversion pullbacks, momentum is measured as the percen
 
 A stock with a closing price of 100.00 SEK 12 months ago and 135.00 SEK 1 month ago has a 12–1 momentum of 35.00 %.
 
+A stock with a closing price of 200.00 SEK 12 months ago, 220.00 SEK 1 month ago, and 250.00 SEK today has a 12–1 momentum of 10.00 %.
+
 ## 3. Portfolio Rebalancing Rules
 
 At each annual review, all eligible Swedish OMXS30 stocks are ranked descending by 12–1 momentum and the **top 10 stocks** are selected. Total capital is distributed equally across these 10 positions.
