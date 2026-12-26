@@ -22,9 +22,9 @@ The price 1 or 12 months ago is the last closing price on or before the same cal
 How the prices are found and the dividends are added is described in [Prices and dividends](prices.md).
 Today's price is used only to calculate share quantities and order amounts, never for ranking.
 
-A stock with a closing price of 100.00 SEK 12 months ago and 135.00 SEK 1 month ago has a 12–1 momentum of 35.00 %.
+When the plan is made on 2027-04-20 and the price is 140.00 SEK, a stock with a closing price of 100.00 SEK on 2026-04-20 and 135.00 SEK on 2027-03-19 has a 12–1 momentum of 35.00 %.
 
-A stock with a closing price of 200.00 SEK 12 months ago, 220.00 SEK 1 month ago, and 250.00 SEK today has a 12–1 momentum of 10.00 %.
+When the plan is made on 2027-04-20 and the price is 250.00 SEK, a stock with a closing price of 200.00 SEK on 2026-04-20 and 220.00 SEK on 2027-03-19 has a 12–1 momentum of 10.00 %.
 
 ## 3. Portfolio Rebalancing Rules
 
