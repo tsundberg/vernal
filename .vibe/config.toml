@@ -1,0 +1,6 @@
+# Project configuration for Mistral Vibe, shared through version control. Personal preferences belong in
+# ~/.vibe/config.toml. Vibe reads this file only when the folder is trusted.
+
+# Matches .claude/settings.json: shell commands run without a prompt.
+[tools.bash]
+permission = "always"
