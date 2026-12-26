@@ -1,6 +1,6 @@
 # Vernal — Annual OMXS30 Momentum Rebalancer
 
-Vernal calculates an annual spring rebalancing plan and generates a concrete buy and sell list for a passive 10-stock momentum portfolio on a Swedish Investeringssparkonto (ISK) at Avanza.
+Vernal calculates an annual spring rebalancing plan and generates a concrete buy and sell list for a passive 10-stock momentum portfolio.
 
 ## 1. Stock Universe and Tax Residency
 
@@ -30,9 +30,9 @@ At each annual review, all eligible Swedish OMXS30 stocks are ranked descending 
 * **Hold rule:** Existing holdings remaining in the top 10 whose current market value already equals or exceeds the target allocation are left untouched without trimming excess shares.
 * **Rounding rule:** Share quantities to buy are always rounded down (`floor`) to whole shares so order costs never exceed available cash.
 
-The current portfolio holds 100 shares of VOLV-B.ST priced at 300.00 SEK and 50 shares of ERIC-B.ST priced at 80.00 SEK, with a new cash deposit of 200000.00 SEK. VOLV-B.ST remains in the top 10 while ERIC-B.ST drops out of the top 10.
+The current portfolio holds 100 shares of VOLV-B.ST priced at 300.00 SEK and 50 shares of ERIC-B.ST priced at 80.00 SEK, with a new cash deposit of 66000.00 SEK. VOLV-B.ST remains in the top 10 while ERIC-B.ST drops out of the top 10.
 
-The retained holdings value is 30000.00 SEK, the sell proceeds are 4000.00 SEK, the total portfolio value is 234000.00 SEK, and the target allocation per stock across 10 positions is 23400.00 SEK.
+The retained holdings value is 30000.00 SEK, the sell proceeds are 4000.00 SEK, the total portfolio value is 100000.00 SEK, and the target allocation per stock across 10 positions is 10000.00 SEK.
 
 The sell list contains a sell order for 50 shares of ERIC-B.ST and the buy list contains no buy order for VOLV-B.ST.
 
@@ -42,9 +42,9 @@ For any stock eligible to be bought or topped up, the shortfall is calculated as
 
 | Current shares | Current price (SEK) | Target allocation (SEK) | Shares to buy | Order amount (SEK) |
 | :--- | :--- | :--- | :--- | :--- |
-| 0 | 292.50 | 20000.00 | 68 | 19890.00 |
-| 40 | 250.00 | 23400.00 | 53 | 13250.00 |
-| 80 | 300.00 | 23400.00 | 0 | 0.00 |
+| 0 | 292.50 | 10000.00 | 34 | 9945.00 |
+| 30 | 150.00 | 10000.00 | 36 | 5400.00 |
+| 80 | 300.00 | 10000.00 | 0 | 0.00 |
 | 0 | 500.00 | 450.00 | 0 | 0.00 |
 
 ## 5. CSV Input Parsing
