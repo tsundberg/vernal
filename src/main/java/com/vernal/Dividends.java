@@ -7,8 +7,8 @@ public record Dividends(List<Dividend> all) {
 
     public DividendsPaid between(LocalDate first, LocalDate last) {
         Money sum = all.stream()
-                .filter(dividend -> dividend.date().isAfter(first))
-                .filter(dividend -> dividend.date().isBefore(last))
+                .filter(dividend -> dividend.isAfter(first))
+                .filter(dividend -> dividend.isOnOrBefore(last))
                 .map(Dividend::amount)
                 .reduce(Money.ZERO, Money::plus);
         return new DividendsPaid(sum);

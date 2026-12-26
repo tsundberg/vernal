@@ -25,6 +25,7 @@ The price 1 month ago is from Friday 19 March, since 20 March is a Saturday.
 
 The dividends between the two prices are added to the price 1 month ago.
 A dividend on the same day as the first price is not included, because the price has already dropped when the exchange opens that day.
+A dividend on the same day as the last price is included, for the same reason.
 
 The stock has these dividends:
 
