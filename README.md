@@ -2,10 +2,10 @@
 
 A calm, yearly momentum guide for Swedish equities.
 
-Once a year, in the spring, I want to know which stocks to sell and which to buy. Vernal is the program that will tell me.
-It ranks the Swedish companies in OMX Stockholm 30 by how their prices have developed during the last year, picks the
-ten best and spreads the money equally between them. The result is a list of orders that I can place at my bank. Then I
-leave the portfolio alone until next spring.
+Once a year, in the spring, I want to know which stocks to sell and which to buy. Vernal is the program that will tell
+me. It ranks the Swedish companies in OMX Stockholm 30 by their return during the last year, dividends included, picks
+the ten best and spreads the money equally between them. The result is a list of orders that I can place at my bank.
+Then I leave the portfolio alone until next spring.
 
 The method is called momentum investing. It is simple enough to do in a spreadsheet, but it is also easy to make a
 mistake when you only do it once a year. I prefer a program with tests.
@@ -17,6 +17,7 @@ for my own portfolio, so don't see it as financial advice.
 
 - [The rebalancing plan](varar/vernal.md) - which stocks Vernal considers, how it ranks them and how it calculates what
   to buy and sell
+- [Prices and dividends](varar/prices.md) - how Vernal finds the prices and adds the dividends
 
 The documentation is written as oaths. An oath is an ordinary Markdown document that the code has promised to keep.
 [Varar](https://varar.dev) makes the documentation executable and checks that the code does what it says. If the code

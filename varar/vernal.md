@@ -17,7 +17,7 @@ Vernal selects candidates from the **OMX Stockholm 30** index, excluding compani
 
 ## 2. 12–1 Momentum Calculation
 
-To avoid short-term mean-reversion pullbacks, momentum is measured as the percentage price return from **12 months ago to 1 month ago**. The price 1 or 12 months ago is the last closing price on or before the same calendar date. Today's price is used only to calculate share quantities and order amounts, never for ranking.
+To avoid short-term mean-reversion pullbacks, momentum is measured as the percentage return, dividends included, from **12 months ago to 1 month ago**. The price 1 or 12 months ago is the last closing price on or before the same calendar date. How the prices are found and the dividends are added is described in [Prices and dividends](prices.md). Today's price is used only to calculate share quantities and order amounts, never for ranking.
 
 A stock with a closing price of 100.00 SEK 12 months ago and 135.00 SEK 1 month ago has a 12–1 momentum of 35.00 %.
 

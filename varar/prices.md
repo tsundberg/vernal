@@ -1,0 +1,64 @@
+# Prices and dividends
+
+Vernal needs to know how much a stock has given its owner during a year, except for the last month. That is the change
+in price and the dividends.
+
+## Finding the prices
+
+The price 1 or 12 months ago is the last closing price on or before the same date. The exchange is closed on weekends
+and holidays, so it may be a few days earlier.
+
+A stock has these closing prices:
+
+| Date | Closing price (SEK) |
+| :--- | ---: |
+| 2026-04-17 | 199.00 |
+| 2026-04-20 | 200.00 |
+| 2027-03-19 | 210.00 |
+| 2027-03-22 | 215.00 |
+| 2027-04-20 | 220.00 |
+
+On 2027-04-20, the price 12 months ago is 200.00 SEK, the price 1 month ago is 210.00 SEK and the price today is
+220.00 SEK. The price 1 month ago is from Friday 19 March, since 20 March is a Saturday.
+
+## Adding the dividends
+
+The dividends between the two prices are added to the price 1 month ago. A dividend on the same day as the first price
+is not included, because the price has already dropped when the exchange opens that day.
+
+The stock has these dividends:
+
+| Date | Dividend (SEK) |
+| :--- | ---: |
+| 2026-04-20 | 3.00 |
+| 2026-05-05 | 6.00 |
+| 2026-11-05 | 4.00 |
+| 2027-04-08 | 5.00 |
+
+With prices of 200.00 SEK and 210.00 SEK from 2026-04-20 to 2027-03-19, the dividends are 10.00 SEK and the momentum is
+10.00 %.
+
+A stock with the same prices and no dividends has a momentum of 5.00 %.
+
+## Stocks that can't be ranked
+
+A stock with its first closing price on 2026-09-01 is left out on 2027-04-20, with the message "No price 12 months ago".
+
+## Reading the answer from Yahoo
+
+Yahoo sends prices with many decimals, and a price can be missing. Vernal rounds to two decimals and skips the days
+without a price.
+
+Yahoo answers:
+
+```json
+{"chart": {"result": [{
+  "meta": {"currency": "SEK", "symbol": "VOLV-B.ST"},
+  "timestamp": [1805443200, 1805702400, 1808204400],
+  "events": {"dividends": {"1807167600": {"amount": 5.0, "date": 1807167600}}},
+  "indicators": {"quote": [{"close": [209.99998474121094, null, 220.0]}]}
+}], "error": null}}
+```
+
+The closing price on 2027-03-19 is 210.00 SEK, there is no closing price on 2027-03-22, and the dividend on 2027-04-08
+is 5.00 SEK.
