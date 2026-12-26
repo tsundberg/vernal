@@ -38,7 +38,7 @@ class ClosingPricesTest {
         ClosingPrice mondayClosing = new ClosingPrice(monday, mondayPrice);
         List<ClosingPrice> all = List.of(fridayClosing, mondayClosing);
         ClosingPrices closingPrices = new ClosingPrices(all);
-        PriceTwelveMonthsAgo expected = new PriceTwelveMonthsAgo(fridayPrice);
+        PriceTwelveMonthsAgo expected = new PriceTwelveMonthsAgo(fridayClosing);
 
         PriceTwelveMonthsAgo actual = closingPrices.twelveMonthsBefore(leapDay);
 

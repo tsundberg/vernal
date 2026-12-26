@@ -1,5 +1,6 @@
 package varar;
 
+import com.vernal.ClosingPrice;
 import com.vernal.Dividend;
 import com.vernal.Dividends;
 import com.vernal.DividendsPaid;
@@ -43,11 +44,13 @@ public final class DividendSteps implements StepDefinitions<DividendSteps.Contex
         steps.stimulus(
                 "With prices of {bigdecimal} SEK and {bigdecimal} SEK from {date} to {date}",
                 (Context context, BigDecimal start, BigDecimal end, LocalDate first, LocalDate last) -> {
-                    DividendsPaid paid = context.dividends().between(first, last);
                     Price firstPrice = new Price(start);
                     Price secondPrice = new Price(end);
-                    PriceTwelveMonthsAgo twelveMonthsAgo = new PriceTwelveMonthsAgo(firstPrice);
-                    PriceOneMonthAgo oneMonthAgo = new PriceOneMonthAgo(secondPrice);
+                    ClosingPrice firstClosing = new ClosingPrice(first, firstPrice);
+                    ClosingPrice lastClosing = new ClosingPrice(last, secondPrice);
+                    PriceTwelveMonthsAgo twelveMonthsAgo = new PriceTwelveMonthsAgo(firstClosing);
+                    PriceOneMonthAgo oneMonthAgo = new PriceOneMonthAgo(lastClosing);
+                    DividendsPaid paid = context.dividends().between(twelveMonthsAgo, oneMonthAgo);
                     return new Context(context.dividends(), twelveMonthsAgo, oneMonthAgo, paid);
                 });
 

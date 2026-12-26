@@ -1,4 +1,14 @@
 package com.vernal;
 
-public record PriceTwelveMonthsAgo(Price price) {
+import java.time.LocalDate;
+
+public record PriceTwelveMonthsAgo(ClosingPrice closingPrice) {
+
+    public Price price() {
+        return closingPrice.price();
+    }
+
+    LocalDate date() {
+        return closingPrice.date();
+    }
 }
