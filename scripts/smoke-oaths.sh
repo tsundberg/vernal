@@ -11,10 +11,10 @@ OATH_FILE="varar/vernal.md"
 OATH_TRUE="has a 12–1 momentum of 35.00 %"
 OATH_FALSE="has a 12–1 momentum of 36.00 %"
 
-# Check 3: a line in production code, and a mistake a developer could make there. Fill in when the code exists.
-DEFECT_FILE=""
-DEFECT_CODE=""
-DEFECT_MISTAKE=""
+# Check 3: a line in production code, and a mistake a developer could make there.
+DEFECT_FILE="src/main/java/com/vernal/Momentum.java"
+DEFECT_CODE="end.subtract(start)"
+DEFECT_MISTAKE="start.subtract(end)"
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 tmp="$(mktemp -d)"
