@@ -1,23 +1,28 @@
 # Writing Style
 
-The rules come from thinkcode.se. They apply to all prose in Vernal: the README, files under `docs/`, the explaining text
-in the oaths, and text that Vernal shows to its users. Draft prose shown in the chat for approval is in scope, since what
-governs is where the text ends up.
+The rules come from thinkcode.se. They apply to all prose in Vernal: the README, files under `docs/`, the explaining
+text in the oaths, and text that Vernal shows to its users. Draft prose shown in the chat for approval is in scope,
+since what governs is where the text ends up.
 
 **Not in scope:** commit messages, code comments and the `.rules/` files.
 
 **Where the kind of text matters:**
 
-- In an oath, precision wins. The sentences and tables that steps match may repeat the same wording, and changing them is
-  a test change that needs approval under `tdd.md`. The rules apply to the prose around them.
+- In an oath, precision wins. The sentences and tables that steps match may repeat the same wording, and changing them
+  is a test change that needs approval under `tdd.md`. The rules apply to the prose around them.
 - ADRs follow the format in `adr.md`, in this voice.
 - Anecdotes, questions as headings, `Conclusion`, `Resources` and `Acknowledgements` belong in longer texts. Leave them
   out of a README section or a message to the user.
 
+## Line length
+
+At most 120 characters per line, except tables, links and commands. Oaths have one sentence per line instead, see
+`tdd.md`. Cause: a line break in the middle of a phrase hid it from Varar.
+
 ## Author voice from the pre-2026 archive
 
-The thinkcode.se posts published before 2026 are the reference for the author's voice. These patterns recur across tutorials,
-essays, and case studies. They are not permission to copy the archive's mistakes.
+The thinkcode.se posts published before 2026 are the reference for the author's voice. These patterns recur across
+tutorials, essays, and case studies. They are not permission to copy the archive's mistakes.
 
 - Open with a concrete task, problem, conversation, annoyance, or reminder when there is one. Personal anecdotes are
   common, but do not invent one.

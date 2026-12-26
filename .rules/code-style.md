@@ -8,6 +8,7 @@
 - No ternary operators, in tests either. Use `if` and `else`.
 - Prefer positive conditions: `isEligible(stock)` over `!isExcluded(stock)`.
 - No reflection in production code.
+- At most 120 characters per line.
 
 ## Names
 

@@ -83,8 +83,8 @@ updated when that code changes.
 ## Coding tools
 
 I use Claude Code and Mistral Vibe, and they follow the same rules. Claude Code reads `CLAUDE.md` and Vibe reads
-`AGENTS.md`. Both point at `.rules/`, so that is where a rule should be changed. Vibe only reads the settings in `.vibe/`
-if you trust the directory when it asks.
+`AGENTS.md`. Both point at `.rules/`, so that is where a rule should be changed. Vibe only reads the settings in
+`.vibe/` if you trust the directory when it asks.
 
 ## Upgrading
 
