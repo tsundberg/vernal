@@ -65,6 +65,11 @@ If you remove an example on purpose, accept it with
 VARAR_UPDATE=1 ./mvnw test
 ```
 
+## Prices
+
+The prices come from Yahoo Finance. The request, the answer and how to pick the right prices are described in
+[yahoo-finance.md](yahoo-finance.md).
+
 ## Can the tests fail?
 
 ```sh
