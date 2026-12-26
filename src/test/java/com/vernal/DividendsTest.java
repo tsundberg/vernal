@@ -24,4 +24,23 @@ class DividendsTest {
 
         assertThat(actual).isEqualTo(expected);
     }
+
+    @Test
+    void should_keep_all_decimals_of_a_dividend() {
+        LocalDate firstDay = LocalDate.of(2026, 4, 20);
+        LocalDate spring = LocalDate.of(2026, 5, 5);
+        LocalDate autumn = LocalDate.of(2026, 11, 5);
+        LocalDate lastDay = LocalDate.of(2027, 3, 19);
+        Money amount = new Money(new BigDecimal("31.450327"));
+        Dividend springDividend = new Dividend(spring, amount);
+        Dividend autumnDividend = new Dividend(autumn, amount);
+        List<Dividend> all = List.of(springDividend, autumnDividend);
+        Dividends dividends = new Dividends(all);
+        Money sum = new Money(new BigDecimal("62.900654"));
+        DividendsPaid expected = new DividendsPaid(sum);
+
+        DividendsPaid actual = dividends.between(firstDay, lastDay);
+
+        assertThat(actual).isEqualTo(expected);
+    }
 }
