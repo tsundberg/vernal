@@ -1,0 +1,62 @@
+# Vernal — Annual OMXS30 Momentum Rebalancer
+
+Vernal calculates an annual spring rebalancing plan and generates a concrete buy and sell list for a passive 10-stock momentum portfolio on a Swedish Investeringssparkonto (ISK) at Avanza.
+
+## 1. Stock Universe and Tax Residency
+
+Vernal selects candidates from the **OMX Stockholm 30** index, excluding companies domiciled outside Sweden (any ISIN not starting with `SE`) to avoid foreign withholding tax on dividends.
+
+| Ticker | Company | ISIN | Eligible |
+| :--- | :--- | :--- | :--- |
+| VOLV-B.ST | Volvo B | SE0000115446 | yes |
+| INVE-B.ST | Investor B | SE0015811963 | yes |
+| ATCO-A.ST | Atlas Copco A | SE0017486889 | yes |
+| AZN.ST | AstraZeneca | GB0009895292 | no |
+| ABB.ST | ABB | CH0012221716 | no |
+| NDA-SE.ST | Nordea Bank | FI4000297767 | no |
+
+## 2. 12–1 Momentum Calculation
+
+To avoid short-term mean-reversion pullbacks, momentum is measured as the percentage price return from **12 months ago to 1 month ago** (approximately 21 trading days prior to the evaluation date). Today's price is used only to calculate share quantities and order amounts, never for ranking.
+
+A stock with a closing price of 100.00 SEK 12 months ago and 135.00 SEK 1 month ago has a 12–1 momentum of 35.00 %.
+
+## 3. Portfolio Rebalancing Rules
+
+At each annual review, all eligible Swedish OMXS30 stocks are ranked descending by 12–1 momentum and the **top 10 stocks** are selected. Total capital is distributed equally across these 10 positions.
+
+* **Sell rule:** Existing holdings that drop out of the top 10 are sold completely.
+* **Buy and top-up rule:** New entrants to the top 10 are bought up to the target allocation. Existing holdings remaining in the top 10 are topped up if their current market value is below the target allocation.
+* **Hold rule:** Existing holdings remaining in the top 10 whose current market value already equals or exceeds the target allocation are left untouched without trimming excess shares.
+* **Rounding rule:** Share quantities to buy are always rounded down (`floor`) to whole shares so order costs never exceed available cash.
+
+The current portfolio holds 100 shares of VOLV-B.ST priced at 300.00 SEK and 50 shares of ERIC-B.ST priced at 80.00 SEK, with a new cash deposit of 200000.00 SEK. VOLV-B.ST remains in the top 10 while ERIC-B.ST drops out of the top 10.
+
+The retained holdings value is 30000.00 SEK, the sell proceeds are 4000.00 SEK, the total portfolio value is 234000.00 SEK, and the target allocation per stock across 10 positions is 23400.00 SEK.
+
+The sell list contains a sell order for 50 shares of ERIC-B.ST and the buy list contains no buy order for VOLV-B.ST.
+
+## 4. Buy Order Quantity Calculation
+
+For any stock eligible to be bought or topped up, the shortfall is calculated as `target allocation - current market value`.
+
+| Current shares | Current price (SEK) | Target allocation (SEK) | Shares to buy | Order amount (SEK) |
+| :--- | :--- | :--- | :--- | :--- |
+| 0 | 292.50 | 20000.00 | 68 | 19890.00 |
+| 40 | 250.00 | 23400.00 | 53 | 13250.00 |
+| 80 | 300.00 | 23400.00 | 0 | 0.00 |
+| 0 | 500.00 | 450.00 | 0 | 0.00 |
+
+## 5. CSV Input Parsing
+
+Vernal reads current holdings from a CSV file with columns `ticker` and `shares`. If the file is missing or contains only the header row, Vernal treats the account as empty with 0.00 SEK in existing holdings.
+
+Loading holdings from CSV:
+```csv
+ticker,shares
+INVE-B.ST,50
+SWED-A.ST,30
+```
+
+The loaded portfolio contains 50 shares of INVE-B.ST and 30 shares of SWED-A.ST.
+
