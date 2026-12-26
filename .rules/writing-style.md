@@ -115,12 +115,11 @@ archive. Do it before writing, and compare again before presenting the result. A
 reworded sentence does not need it.
 
 ```bash
-find /Users/tsu/projects/thinkcode.se/src/main/resources/blog -path '*/blog/20[01][0-9]/*' -name index.html -o \
-  -path '*/blog/202[0-5]/*' -name index.html | sort -R | head -10
+curl -s https://www.thinkcode.se/sitemap.xml | grep -oE 'https://[^<]+/blog/20([01][0-9]|2[0-5])/[^<]+' | sort -R | head -10
 ```
 
-Read the full prose of all 10, not only headings or excerpts, and draw a new sample each time. If the archive is not on
-this machine, say that the check was skipped.
+Read the full prose of all 10, not only headings or excerpts, and draw a new sample each time. If the site can't be
+reached, say that the check was skipped.
 
 Compare sentence length and rhythm, paragraph density, first-person and direct-address voice, contractions, vocabulary,
 questions, headings, use of lists and code, openings and closings, and level of polish. Fix anything that would look out
