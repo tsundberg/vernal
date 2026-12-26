@@ -77,6 +77,8 @@ Never propose, write or run a new test while another one is red. Never show more
 - Varar ignores text that no step matches, tables included. It reports a sentence that loses all its steps, but if only
   the sensor stops matching, the oath stays green and `varar.lock` is rewritten. After every change to an oath or a
   step, read `git diff varar.lock`, and see the oath fail on a wrong value again.
+- Give every example in an oath concrete dates and amounts. "12 months ago" is a rule, "2026-04-20" is an example.
+  Cause: a momentum example mentioned today's price, but its step ignored it.
 - Write one sentence per line in an oath, however long it is. Varar treats a phrase that is split over two lines as
   ordinary text and says nothing. Cause: a wrong momentum in `prices.md` passed.
 - `varar.lock` is committed. Run `VARAR_UPDATE=1 ./mvnw test` only when the user has approved that an example goes away.
