@@ -1,0 +1,12 @@
+target
+
+.idea/
+
+.DS_Store
+
+# Local portfolio data (keep personal holdings private)
+holdings.csv
+innehav.csv
+
+# Varar run results
+.varar/
