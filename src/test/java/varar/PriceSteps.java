@@ -1,0 +1,58 @@
+package varar;
+
+import com.vernal.ClosingPrice;
+import com.vernal.ClosingPrices;
+import com.vernal.Price;
+import dev.varar.State;
+import dev.varar.StepDefinitions;
+import dev.varar.Steps;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+public final class PriceSteps implements StepDefinitions<PriceSteps.Context> {
+
+    public record Context(ClosingPrices closingPrices,
+                          LocalDate today) implements State {
+    }
+
+    @Override
+    public void register(Steps<Context> steps) {
+        steps.state(() -> new Context(null, null));
+
+        steps.stimulus(
+                "A stock has these closing prices:",
+                (Context _, List<List<String>> table) -> {
+                    List<ClosingPrice> all = table.stream().skip(1).map(PriceSteps::closingPrice).toList();
+                    ClosingPrices closingPrices = new ClosingPrices(all);
+                    return new Context(closingPrices, null);
+                });
+
+        steps.stimulus(
+                "On {date}",
+                (Context context, LocalDate today) -> new Context(context.closingPrices(), today));
+
+        steps.sensor(
+                "the price 12 months ago is {bigdecimal} SEK",
+                (Context context, BigDecimal _) ->
+                        context.closingPrices().twelveMonthsBefore(context.today()).price().kronor());
+
+        steps.sensor(
+                "the price 1 month ago is {bigdecimal} SEK",
+                (Context context, BigDecimal _) ->
+                        context.closingPrices().oneMonthBefore(context.today()).price().kronor());
+
+        steps.sensor(
+                "the price today is {bigdecimal} SEK",
+                (Context context, BigDecimal _) ->
+                        context.closingPrices().on(context.today()).price().kronor());
+    }
+
+    private static ClosingPrice closingPrice(List<String> row) {
+        LocalDate date = LocalDate.parse(row.get(0));
+        BigDecimal kronor = new BigDecimal(row.get(1));
+        Price price = new Price(kronor);
+        return new ClosingPrice(date, price);
+    }
+}
