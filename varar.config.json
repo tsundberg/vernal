@@ -1,0 +1,6 @@
+{
+  "docs": {
+    "include": ["varar/**/*.md"]
+  },
+  "steps": ["varar.*"]
+}
