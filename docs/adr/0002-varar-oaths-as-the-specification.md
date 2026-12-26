@@ -11,8 +11,9 @@ it, and nobody notices.
 
 ## Decision
 
-The rules are written as oaths in `varar/`, and Varar runs them as tests. A new
-behavior starts with an oath. Unit tests cover the details.
+The rules are written as oaths in `varar/`. Varar makes them executable and
+checks that the code does what they say. A new behavior starts with an oath.
+Unit tests cover the details.
 
 Rejected:
 
