@@ -10,13 +10,14 @@ the real service on 2026-12-26. If something stops working, start by comparing t
 ## The request
 
 ```text
-GET https://query1.finance.yahoo.com/v8/finance/chart/VOLV-B.ST?range=2y&interval=1d
+GET https://query1.finance.yahoo.com/v8/finance/chart/VOLV-B.ST?range=2y&interval=1d&events=div
 User-Agent: Vernal/0.1
 ```
 
 - The ticker is the same as in the oaths. `.ST` means Stockholm.
 - `range=2y` returned 500 trading days. It is more than we need, but it is one of the ranges that Yahoo says are valid.
 - `interval=1d` gives one price per trading day.
+- `events=div` asks for the dividends.
 - No key and no login is needed.
 - The `User-Agent` header is needed. Java's `HttpClient` was refused with status 429 when I didn't set it.
 
@@ -74,10 +75,11 @@ These are the prices for Volvo B on 23 December 2026:
 | 1 month ago | 2026-11-23 | 321.00 |
 | Today | 2026-12-23 | 353.20 |
 
-The momentum is 9.97 %.
+The momentum is 9.97 % on price alone. Volvo B paid 13.00 SEK in dividends between the first two dates, and with them it
+is 14.42 %.
 
 Don't count trading days instead of using dates. Stockholm had 249 trading days in 2025 and not the 252 you often see.
-Counting 252 prices back gives other dates, and the momentum for the same stock becomes 6.39 %.
+Counting 252 prices back gives other dates, and the momentum for the same stock becomes 6.39 % on price alone.
 
 A stock without a price 12 months ago can't be ranked. Leave it out and tell the user why.
 
@@ -86,12 +88,27 @@ A stock without a price 12 months ago can't be ranked. Leave it out and tell the
 The closing prices are adjusted for splits. Saab was split 4:1 in May 2024, and the prices before the split are already
 divided by four. We don't have to do anything about it.
 
-They are not adjusted for dividends. Yahoo has another series for that, `adjclose`, and we don't use it. Vernal ranks the
-stocks on price only.
+They are not adjusted for dividends. The dividends are in `events.dividends`, next to `indicators`. Each one has an
+`amount` in SEK and a `date`, which is a timestamp like the ones for the prices:
+
+```json
+{
+  "events": {
+    "dividends": {
+      "1775718000": {"amount": 13.0, "date": 1775718000}
+    }
+  }
+}
+```
+
+Vernal adds them to the price. The rules are in [Prices and dividends](../varar/prices.md). Yahoo also has a series that
+is adjusted for dividends, `adjclose`, and we don't use it.
 
 ## Not checked yet
 
 - What the last price is while the exchange is open. Run Vernal after closing until we know.
+- If the date of a dividend always is the first day a buyer doesn't get it. I have only looked at Volvo B.
+- What the answer looks like for a stock without dividends.
 - Yahoo's terms of use.
 
 ## Yahoo is only called when you run Vernal
