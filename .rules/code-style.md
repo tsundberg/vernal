@@ -39,6 +39,9 @@ literals as arguments.
 - Public methods take and return domain types such as `Ticker`, `Isin`, `Money` and `Shares`, never bare primitives,
   their boxed types, `String` or `BigDecimal`. The value objects themselves are where the bare types live.
 - Domain records hold value objects, not bare types.
+- Give each role its own type, also inside a calculation: `PriceOneMonthAgo`, not `Price`. Two parameters of the same
+  type can be swapped without a compile error. Put the arithmetic in the value objects. Cause: `Momentum.between` took
+  two `Price` and calculated with bare `BigDecimal`.
 - Amounts and prices use `BigDecimal` inside, never `double` or `float`. State the rounding where it happens.
 
 ## Errors and output

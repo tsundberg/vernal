@@ -5,11 +5,12 @@ import java.util.List;
 
 public record Dividends(List<Dividend> all) {
 
-    public Money between(LocalDate first, LocalDate last) {
-        return all.stream()
+    public DividendsPaid between(LocalDate first, LocalDate last) {
+        Money sum = all.stream()
                 .filter(dividend -> dividend.date().isAfter(first))
                 .filter(dividend -> dividend.date().isBefore(last))
                 .map(Dividend::amount)
                 .reduce(Money.ZERO, Money::plus);
+        return new DividendsPaid(sum);
     }
 }

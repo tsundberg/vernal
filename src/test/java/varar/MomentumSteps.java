@@ -1,7 +1,10 @@
 package varar;
 
+import com.vernal.DividendsPaid;
 import com.vernal.Momentum;
 import com.vernal.Price;
+import com.vernal.PriceOneMonthAgo;
+import com.vernal.PriceTwelveMonthsAgo;
 import dev.varar.State;
 import dev.varar.StepDefinitions;
 import dev.varar.Steps;
@@ -28,13 +31,15 @@ public final class MomentumSteps implements StepDefinitions<MomentumSteps.Contex
 
         steps.sensor(
                 "has a 12–1 momentum of {bigdecimal} %",
-                (Context context, BigDecimal _) -> context.momentum().percent());
+                (Context context, BigDecimal _) -> context.momentum().percent().value());
     }
 
     private static Context momentumBetween(BigDecimal first, BigDecimal second) {
-        Price twelveMonthsAgo = new Price(first);
-        Price oneMonthAgo = new Price(second);
-        Momentum momentum = Momentum.between(twelveMonthsAgo, oneMonthAgo);
+        Price firstPrice = new Price(first);
+        Price secondPrice = new Price(second);
+        PriceTwelveMonthsAgo twelveMonthsAgo = new PriceTwelveMonthsAgo(firstPrice);
+        PriceOneMonthAgo oneMonthAgo = new PriceOneMonthAgo(secondPrice);
+        Momentum momentum = Momentum.between(twelveMonthsAgo, oneMonthAgo, DividendsPaid.NONE);
         return new Context(momentum);
     }
 }

@@ -2,9 +2,12 @@ package varar;
 
 import com.vernal.Dividend;
 import com.vernal.Dividends;
+import com.vernal.DividendsPaid;
 import com.vernal.Momentum;
 import com.vernal.Money;
 import com.vernal.Price;
+import com.vernal.PriceOneMonthAgo;
+import com.vernal.PriceTwelveMonthsAgo;
 import dev.varar.State;
 import dev.varar.StepDefinitions;
 import dev.varar.Steps;
@@ -16,7 +19,11 @@ import java.util.regex.Pattern;
 
 public final class DividendSteps implements StepDefinitions<DividendSteps.Context> {
 
-    public record Context(Dividends dividends, Price twelveMonthsAgo, Price oneMonthAgo, Money paid) implements State {
+    public record Context(
+            Dividends dividends,
+            PriceTwelveMonthsAgo twelveMonthsAgo,
+            PriceOneMonthAgo oneMonthAgo,
+            DividendsPaid paid) implements State {
     }
 
     @Override
@@ -36,34 +43,36 @@ public final class DividendSteps implements StepDefinitions<DividendSteps.Contex
         steps.stimulus(
                 "With prices of {bigdecimal} SEK and {bigdecimal} SEK from {date} to {date}",
                 (Context context, BigDecimal start, BigDecimal end, LocalDate first, LocalDate last) -> {
-                    Money paid = context.dividends().between(first, last);
-                    Price twelveMonthsAgo = new Price(start);
-                    Price oneMonthAgo = new Price(end);
+                    DividendsPaid paid = context.dividends().between(first, last);
+                    Price firstPrice = new Price(start);
+                    Price secondPrice = new Price(end);
+                    PriceTwelveMonthsAgo twelveMonthsAgo = new PriceTwelveMonthsAgo(firstPrice);
+                    PriceOneMonthAgo oneMonthAgo = new PriceOneMonthAgo(secondPrice);
                     return new Context(context.dividends(), twelveMonthsAgo, oneMonthAgo, paid);
                 });
 
         steps.stimulus(
                 "A stock with the same prices and no dividends",
                 (Context context) -> new Context(
-                        context.dividends(), context.twelveMonthsAgo(), context.oneMonthAgo(), Money.ZERO));
+                        context.dividends(), context.twelveMonthsAgo(), context.oneMonthAgo(), DividendsPaid.NONE));
 
         steps.sensor(
                 "the dividends are {bigdecimal} SEK",
-                (Context context, BigDecimal _) -> context.paid().kronor());
+                (Context context, BigDecimal _) -> context.paid().amount().kronor());
 
         steps.sensor(
                 "the momentum is {bigdecimal} %",
-                (Context context, BigDecimal _) -> momentumOf(context).percent());
+                (Context context, BigDecimal _) -> momentumOf(context).percent().value());
 
         steps.sensor(
                 "has a momentum of {bigdecimal} %",
-                (Context context, BigDecimal _) -> momentumOf(context).percent());
+                (Context context, BigDecimal _) -> momentumOf(context).percent().value());
     }
 
     private static Momentum momentumOf(Context context) {
-        Price twelveMonthsAgo = context.twelveMonthsAgo();
-        Price oneMonthAgo = context.oneMonthAgo();
-        Money paid = context.paid();
+        PriceTwelveMonthsAgo twelveMonthsAgo = context.twelveMonthsAgo();
+        PriceOneMonthAgo oneMonthAgo = context.oneMonthAgo();
+        DividendsPaid paid = context.paid();
         return Momentum.between(twelveMonthsAgo, oneMonthAgo, paid);
     }
 

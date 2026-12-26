@@ -12,9 +12,9 @@ OATH_TRUE="has a 12–1 momentum of 35.00 %"
 OATH_FALSE="has a 12–1 momentum of 36.00 %"
 
 # Check 3: a line in production code, and a mistake a developer could make there.
-DEFECT_FILE="src/main/java/com/vernal/Momentum.java"
-DEFECT_CODE="end.subtract(start)"
-DEFECT_MISTAKE="start.subtract(end)"
+DEFECT_FILE="src/main/java/com/vernal/EndValue.java"
+DEFECT_CODE="amount.kronor().subtract(startKronor)"
+DEFECT_MISTAKE="startKronor.subtract(amount.kronor())"
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 tmp="$(mktemp -d)"
