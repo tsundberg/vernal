@@ -94,7 +94,14 @@ stocks on price only.
 - What the last price is while the exchange is open. Run Vernal after closing until we know.
 - Yahoo's terms of use.
 
-## Tests
+## Yahoo is only called when you run Vernal
 
-The tests never call Yahoo. They would be slow, they would fail when Yahoo is down, and the prices change every day. The
-code that talks to Yahoo is kept small, and the tests use a fake in its place.
+Nothing calls Yahoo during development or in the build. The tests would be slow, they would fail when Yahoo is down, and
+the prices change every day.
+
+The code that talks to Yahoo is one small class. It takes a ticker and returns the answer as text, and does nothing
+else. The tests replace it with a stub that returns a short, handwritten answer. Everything after that, reading the JSON
+and picking the prices, is our own code and is tested for real.
+
+The drawback is that a green build doesn't say anything about Yahoo. If they change the service, you will notice when
+you run Vernal. That is why it must stop with a clear error message when it doesn't understand the answer.
