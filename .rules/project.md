@@ -7,7 +7,7 @@ These apply to every coding agent used in this repository.
 Vernal calculates a yearly rebalancing plan for a momentum portfolio of Swedish stocks. Java 25, Maven through the
 wrapper (`./mvnw`), JUnit and Varar.
 
-- `varar/`: the oaths, Markdown specifications that run as tests
+- `varar/`: the oaths, executable documentation in Markdown. Varar checks that the code does what it says
 - `src/test/java/varar/`: the step definitions that connect the oaths to the code
 - `src/main/java/com/vernal/`: production code
 - `docs/adr/`: decisions, see `adr.md`
