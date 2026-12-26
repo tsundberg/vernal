@@ -25,6 +25,8 @@ project layout. Not for naming, formatting or other small choices.
 - When an ADR is added, removed or renumbered, find and update every link
   that points at it. Find them mechanically, not from memory:
   `grep -rn "docs/adr" --include="*.md" .` from the repo root.
+- The README lists every ADR. Add, remove or renumber the entry in the same
+  commit as the ADR.
 - If a decision in conversation contradicts an existing ADR, stop and flag
   it. Do not quietly work around it.
 
