@@ -32,3 +32,4 @@ How to build, test and change Vernal is described in the [development guide](doc
 - [ADR 0001: Java and Maven](docs/adr/0001-java-and-maven.md)
 - [ADR 0002: Varar oaths as the specification](docs/adr/0002-varar-oaths-as-the-specification.md)
 - [ADR 0003: Shared rules for the coding tools](docs/adr/0003-shared-rules-for-the-coding-tools.md)
+- [ADR 0004: Prices from Yahoo Finance](docs/adr/0004-prices-from-yahoo-finance.md)
