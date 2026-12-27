@@ -13,7 +13,7 @@ ascii_only = true
 [stacks.unit]
 workdir = "."
 rules = ".rules/code-style.md"
-test_globs = ["src/test/**", "varar/**"]
+test_globs = ["src/test/**", "varar/**", "varar.lock"]
 single_test = "./mvnw -B test -Dtest='{class}#{method}'"
 related = ""
 typecheck = ""                       # the compiler runs with the tests
@@ -29,7 +29,7 @@ coverage = ""                        # JaCoCo is not set up
 [stacks.oaths]
 workdir = "."
 rules = ".rules/testing.md"
-test_globs = ["src/test/**", "varar/**"]
+test_globs = ["src/test/**", "varar/**", "varar.lock"]
 single_test = "./mvnw -B test -Dtest=RunVararTest"
 related = ""
 typecheck = ""
