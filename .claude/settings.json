@@ -2,8 +2,17 @@
   "permissions": {
     "allow": [
       "Bash",
-      "Edit",
-      "Write"
+      "Edit(/**)",
+      "Edit(//tmp/**)",
+      "Edit(//private/tmp/**)"
+    ],
+    "ask": [
+      "Edit(/pom.xml)",
+      "Edit(/varar.config.json)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git -C * commit *)",
+      "Bash(git -C * push *)"
     ]
   }
 }
