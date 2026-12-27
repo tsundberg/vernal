@@ -81,7 +81,11 @@ Never propose, write or run a new test while another one is red. Never show more
   Cause: a momentum example mentioned today's price, but its step ignored it.
 - Write one sentence per line in an oath, however long it is. Varar treats a phrase that is split over two lines as
   ordinary text and says nothing. Cause: a wrong momentum in `prices.md` passed.
-- `varar.lock` is committed. Run `VARAR_UPDATE=1 ./mvnw test` only when the user has approved that an example goes away.
+- `varar.lock` is committed. A removed line in its diff is an example that is no longer checked, and the build stays
+  green when it goes. Every removed line needs the user's approval.
+- Run `VARAR_UPDATE=1 ./mvnw test` only when the user has approved that an example becomes ordinary text, and only when
+  it is the only one that fails. The flag accepts every broken example in all the oaths. Cause: a review removed one
+  example on purpose, and the flag hid another that was broken by mistake.
 - Keep surefire at 3.5.4 or later. Cause: 3.5.3 dropped the results of the oaths, so a false oath gave BUILD SUCCESS.
 
 ## At the end of the task

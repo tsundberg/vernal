@@ -59,11 +59,18 @@ A sentence can also lose the step that checks the result and still pass. `varar.
 warning. Read `git diff varar.lock` each time you have changed an oath or a step, and commit the file together with the
 change.
 
-If you remove an example on purpose, accept it with
+You can remove an example, or rewrite it so that no step matches, and the build is still green. The only trace is a line
+that disappears from `varar.lock`. Look for removed lines in the diff and make sure that you meant to remove each one.
+
+If an example is still in the oath but no step matches it any more, the build fails with a `DriftFailure`. That is
+usually a mistake in a step, so fix the step. If the sentence should be ordinary text from now on, accept it with
 
 ```sh
 VARAR_UPDATE=1 ./mvnw test
 ```
+
+Be careful with this one. It accepts every broken example in all the oaths, not only the one you are working on. Run
+`./mvnw test` first and check that yours is the only one that fails.
 
 ## Prices
 
