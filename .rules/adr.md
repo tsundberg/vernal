@@ -24,7 +24,8 @@ project layout. Not for naming, formatting or other small choices.
   so the list stays gapless.
 - When an ADR is added, removed or renumbered, find and update every link
   that points at it. Find them mechanically, not from memory:
-  `grep -rn "docs/adr" --include="*.md" .` from the repo root.
+  `grep -rnE "[0-9]{4}-[a-z0-9-]+\.md" --include="*.md" .` from the repo root.
+  Cause: a search for `docs/adr` missed the link in `docs/yahoo-finance.md`.
 - The README lists every ADR. Add, remove or renumber the entry in the same
   commit as the ADR.
 - If a decision in conversation contradicts an existing ADR, stop and flag
