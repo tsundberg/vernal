@@ -74,8 +74,8 @@ Be careful with this one. It accepts every broken example in all the oaths, not 
 
 ## Prices
 
-The prices come from Yahoo Finance. The request, the answer and how to pick the right prices are described in
-[yahoo-finance.md](yahoo-finance.md).
+The prices come from files that you download from Nasdaq. How to do it and what is in the files is described in
+[nasdaq-files.md](nasdaq-files.md).
 
 ## Can the tests fail?
 
