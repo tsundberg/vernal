@@ -44,4 +44,22 @@ class ClosingPricesTest {
 
         assertThat(actual).isEqualTo(expected);
     }
+
+    @Test
+    void should_count_one_calendar_month_back_after_a_month_with_31_days() {
+        LocalDate today = LocalDate.of(2027, 4, 22);
+        LocalDate oneMonthAgo = LocalDate.of(2027, 3, 22);
+        LocalDate thirtyDaysAgo = LocalDate.of(2027, 3, 23);
+        Price monthPrice = new Price(new BigDecimal("210.00"));
+        Price thirtyDaysPrice = new Price(new BigDecimal("215.00"));
+        ClosingPrice monthClosing = new ClosingPrice(oneMonthAgo, monthPrice);
+        ClosingPrice thirtyDaysClosing = new ClosingPrice(thirtyDaysAgo, thirtyDaysPrice);
+        List<ClosingPrice> all = List.of(monthClosing, thirtyDaysClosing);
+        ClosingPrices closingPrices = new ClosingPrices(all);
+        PriceOneMonthAgo expected = new PriceOneMonthAgo(monthClosing);
+
+        PriceOneMonthAgo actual = closingPrices.oneMonthBefore(today);
+
+        assertThat(actual).isEqualTo(expected);
+    }
 }
