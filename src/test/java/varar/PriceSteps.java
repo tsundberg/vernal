@@ -10,6 +10,7 @@ import dev.varar.Steps;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 
 public final class PriceSteps implements StepDefinitions<PriceSteps.Context> {
 
@@ -31,7 +32,11 @@ public final class PriceSteps implements StepDefinitions<PriceSteps.Context> {
 
         steps.stimulus(
                 "On {date}",
-                (Context context, LocalDate today) -> new Context(context.closingPrices(), today));
+                (Context context, LocalDate today) -> {
+                    ClosingPrices closingPrices = context.closingPrices();
+                    Objects.requireNonNull(closingPrices, "no closing prices before this date");
+                    return new Context(closingPrices, today);
+                });
 
         steps.sensor(
                 "the price 12 months ago is {bigdecimal} SEK",
