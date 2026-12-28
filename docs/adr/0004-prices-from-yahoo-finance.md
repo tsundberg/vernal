@@ -1,7 +1,7 @@
 # ADR 0004: Prices from Yahoo Finance
 
 - Date: 2026-12-26
-- Status: accepted
+- Status: superseded by [ADR 0005](0005-prices-from-files.md)
 
 ## Context
 

@@ -8,5 +8,8 @@ target
 holdings.csv
 innehav.csv
 
+# Prices downloaded from Nasdaq (their data, not ours to share)
+/prices/
+
 # Varar run results
 .varar/
