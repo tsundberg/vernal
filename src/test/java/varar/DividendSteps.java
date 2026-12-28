@@ -56,8 +56,14 @@ public final class DividendSteps implements StepDefinitions<DividendSteps.Contex
 
         steps.stimulus(
                 "A stock with the same prices and no dividends",
-                (Context context) -> new Context(
-                        context.dividends(), context.twelveMonthsAgo(), context.oneMonthAgo(), DividendsPaid.NONE));
+                (Context context) -> {
+                    List<Dividend> none = List.of();
+                    Dividends dividends = new Dividends(none);
+                    PriceTwelveMonthsAgo twelveMonthsAgo = context.twelveMonthsAgo();
+                    PriceOneMonthAgo oneMonthAgo = context.oneMonthAgo();
+                    DividendsPaid paid = dividends.between(twelveMonthsAgo, oneMonthAgo);
+                    return new Context(dividends, twelveMonthsAgo, oneMonthAgo, paid);
+                });
 
         steps.sensor(
                 "the dividends are {bigdecimal} SEK",
