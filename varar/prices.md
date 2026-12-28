@@ -8,7 +8,7 @@ That is the change in price and the dividends.
 The price 1 or 12 months ago is the last closing price on or before the same date.
 The exchange is closed on weekends and holidays, so it may be a few days earlier.
 
-A stock has these closing prices:
+`EXAMPLE.ST` has these closing prices:
 
 | Date | Closing price (SEK) |
 | :--- | ---: |

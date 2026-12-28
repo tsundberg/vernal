@@ -3,6 +3,7 @@ package varar;
 import com.vernal.ClosingPrice;
 import com.vernal.ClosingPrices;
 import com.vernal.Price;
+import com.vernal.Ticker;
 import dev.varar.State;
 import dev.varar.StepDefinitions;
 import dev.varar.Steps;
@@ -11,6 +12,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 public final class PriceSteps implements StepDefinitions<PriceSteps.Context> {
 
@@ -22,11 +24,13 @@ public final class PriceSteps implements StepDefinitions<PriceSteps.Context> {
     public void register(Steps<Context> steps) {
         steps.state(() -> new Context(null, null));
 
+        steps.param("ticker", Pattern.compile("[A-Z0-9-]+[.]ST"), groups -> new Ticker(groups[0]));
+
         steps.stimulus(
-                "A stock has these closing prices:",
-                (Context _, List<List<String>> table) -> {
+                "`{ticker}` has these closing prices:",
+                (Context _, Ticker ticker, List<List<String>> table) -> {
                     List<ClosingPrice> all = table.stream().skip(1).map(PriceSteps::closingPrice).toList();
-                    ClosingPrices closingPrices = new ClosingPrices(all);
+                    ClosingPrices closingPrices = new ClosingPrices(ticker, all);
                     return new Context(closingPrices, null);
                 });
 

@@ -6,10 +6,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public record ClosingPrices(List<ClosingPrice> all) {
+public record ClosingPrices(Ticker ticker,
+                            List<ClosingPrice> all) {
 
     public ClosingPrices {
-        rejectRepeatedDates(all);
+        rejectRepeatedDates(ticker, all);
     }
 
     public PriceTwelveMonthsAgo twelveMonthsBefore(LocalDate today) {
@@ -38,13 +39,14 @@ public record ClosingPrices(List<ClosingPrice> all) {
                 .orElseThrow();
     }
 
-    private static void rejectRepeatedDates(List<ClosingPrice> all) {
+    private static void rejectRepeatedDates(Ticker ticker, List<ClosingPrice> all) {
         Set<LocalDate> dates = new HashSet<>();
         for (ClosingPrice closingPrice : all) {
             LocalDate date = closingPrice.date();
             boolean isRepeated = !dates.add(date);
             if (isRepeated) {
-                throw new IllegalArgumentException("There is more than one closing price on " + date);
+                throw new IllegalArgumentException(
+                        "There is more than one closing price for " + ticker.symbol() + " on " + date);
             }
         }
     }

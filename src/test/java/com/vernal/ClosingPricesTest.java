@@ -13,6 +13,7 @@ class ClosingPricesTest {
 
     @Test
     void should_find_the_latest_price_when_the_prices_are_not_in_order() {
+        Ticker ticker = new Ticker("EXAMPLE.ST");
         LocalDate monday = LocalDate.of(2027, 4, 19);
         LocalDate tuesday = LocalDate.of(2027, 4, 20);
         Price mondayPrice = new Price(new BigDecimal("215.00"));
@@ -20,7 +21,7 @@ class ClosingPricesTest {
         ClosingPrice mondayClosing = new ClosingPrice(monday, mondayPrice);
         ClosingPrice tuesdayClosing = new ClosingPrice(tuesday, tuesdayPrice);
         List<ClosingPrice> newestFirst = List.of(tuesdayClosing, mondayClosing);
-        ClosingPrices closingPrices = new ClosingPrices(newestFirst);
+        ClosingPrices closingPrices = new ClosingPrices(ticker, newestFirst);
         PriceToday expected = new PriceToday(tuesdayPrice);
 
         PriceToday actual = closingPrices.on(tuesday);
@@ -30,6 +31,7 @@ class ClosingPricesTest {
 
     @Test
     void should_count_calendar_months_back_from_a_leap_day() {
+        Ticker ticker = new Ticker("EXAMPLE.ST");
         LocalDate leapDay = LocalDate.of(2028, 2, 29);
         LocalDate friday = LocalDate.of(2027, 2, 26);
         LocalDate monday = LocalDate.of(2027, 3, 1);
@@ -38,7 +40,7 @@ class ClosingPricesTest {
         ClosingPrice fridayClosing = new ClosingPrice(friday, fridayPrice);
         ClosingPrice mondayClosing = new ClosingPrice(monday, mondayPrice);
         List<ClosingPrice> all = List.of(fridayClosing, mondayClosing);
-        ClosingPrices closingPrices = new ClosingPrices(all);
+        ClosingPrices closingPrices = new ClosingPrices(ticker, all);
         PriceTwelveMonthsAgo expected = new PriceTwelveMonthsAgo(fridayClosing);
 
         PriceTwelveMonthsAgo actual = closingPrices.twelveMonthsBefore(leapDay);
@@ -48,6 +50,7 @@ class ClosingPricesTest {
 
     @Test
     void should_count_one_calendar_month_back_after_a_month_with_31_days() {
+        Ticker ticker = new Ticker("EXAMPLE.ST");
         LocalDate today = LocalDate.of(2027, 4, 22);
         LocalDate oneMonthAgo = LocalDate.of(2027, 3, 22);
         LocalDate thirtyDaysAgo = LocalDate.of(2027, 3, 23);
@@ -56,7 +59,7 @@ class ClosingPricesTest {
         ClosingPrice monthClosing = new ClosingPrice(oneMonthAgo, monthPrice);
         ClosingPrice thirtyDaysClosing = new ClosingPrice(thirtyDaysAgo, thirtyDaysPrice);
         List<ClosingPrice> all = List.of(monthClosing, thirtyDaysClosing);
-        ClosingPrices closingPrices = new ClosingPrices(all);
+        ClosingPrices closingPrices = new ClosingPrices(ticker, all);
         PriceOneMonthAgo expected = new PriceOneMonthAgo(monthClosing);
 
         PriceOneMonthAgo actual = closingPrices.oneMonthBefore(today);
@@ -66,6 +69,7 @@ class ClosingPricesTest {
 
     @Test
     void should_reject_two_prices_for_the_same_date() {
+        Ticker ticker = new Ticker("EXAMPLE.ST");
         LocalDate friday = LocalDate.of(2027, 3, 19);
         LocalDate monday = LocalDate.of(2027, 3, 22);
         Price price = new Price(new BigDecimal("210.00"));
@@ -76,25 +80,28 @@ class ClosingPricesTest {
         List<ClosingPrice> all = List.of(fridayClosing, mondayClosing, otherFridayClosing);
 
         assertThatThrownBy(() ->
-                new ClosingPrices(all)
+                new ClosingPrices(ticker, all)
             )
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("more than one closing price")
+            .hasMessageContaining("EXAMPLE.ST")
             .hasMessageContaining("2027-03-19");
     }
 
     @Test
     void should_reject_the_same_closing_price_twice() {
+        Ticker ticker = new Ticker("EXAMPLE.ST");
         LocalDate friday = LocalDate.of(2027, 3, 19);
         Price price = new Price(new BigDecimal("210.00"));
         ClosingPrice closingPrice = new ClosingPrice(friday, price);
         List<ClosingPrice> all = List.of(closingPrice, closingPrice);
 
         assertThatThrownBy(() ->
-                new ClosingPrices(all)
+                new ClosingPrices(ticker, all)
             )
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("more than one closing price")
+            .hasMessageContaining("EXAMPLE.ST")
             .hasMessageContaining("2027-03-19");
     }
 }

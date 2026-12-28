@@ -7,6 +7,7 @@ import com.vernal.Momentum;
 import com.vernal.Price;
 import com.vernal.PriceOneMonthAgo;
 import com.vernal.PriceTwelveMonthsAgo;
+import com.vernal.Ticker;
 import dev.varar.State;
 import dev.varar.StepDefinitions;
 import dev.varar.Steps;
@@ -16,6 +17,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public final class MomentumSteps implements StepDefinitions<MomentumSteps.Context> {
+
+    private static final Ticker EXAMPLE = new Ticker("EXAMPLE.ST");
 
     public record Context(ClosingPrice today,
                           Momentum momentum) implements State {
@@ -34,7 +37,7 @@ public final class MomentumSteps implements StepDefinitions<MomentumSteps.Contex
                 (Context context, BigDecimal first, LocalDate firstDate, BigDecimal second, LocalDate secondDate) -> {
                     ClosingPrice start = closingPrice(firstDate, first);
                     ClosingPrice end = closingPrice(secondDate, second);
-                    ClosingPrices closingPrices = new ClosingPrices(List.of(start, end, context.today()));
+                    ClosingPrices closingPrices = new ClosingPrices(EXAMPLE, List.of(start, end, context.today()));
                     Momentum momentum = momentumOn(context.today().date(), closingPrices);
                     return new Context(context.today(), momentum);
                 });
