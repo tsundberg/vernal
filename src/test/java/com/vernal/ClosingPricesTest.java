@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ClosingPricesTest {
 
@@ -61,5 +62,39 @@ class ClosingPricesTest {
         PriceOneMonthAgo actual = closingPrices.oneMonthBefore(today);
 
         assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test
+    void should_reject_two_prices_for_the_same_date() {
+        LocalDate friday = LocalDate.of(2027, 3, 19);
+        LocalDate monday = LocalDate.of(2027, 3, 22);
+        Price price = new Price(new BigDecimal("210.00"));
+        Price otherPrice = new Price(new BigDecimal("215.00"));
+        ClosingPrice fridayClosing = new ClosingPrice(friday, price);
+        ClosingPrice mondayClosing = new ClosingPrice(monday, price);
+        ClosingPrice otherFridayClosing = new ClosingPrice(friday, otherPrice);
+        List<ClosingPrice> all = List.of(fridayClosing, mondayClosing, otherFridayClosing);
+
+        assertThatThrownBy(() ->
+                new ClosingPrices(all)
+            )
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("more than one closing price")
+            .hasMessageContaining("2027-03-19");
+    }
+
+    @Test
+    void should_reject_the_same_closing_price_twice() {
+        LocalDate friday = LocalDate.of(2027, 3, 19);
+        Price price = new Price(new BigDecimal("210.00"));
+        ClosingPrice closingPrice = new ClosingPrice(friday, price);
+        List<ClosingPrice> all = List.of(closingPrice, closingPrice);
+
+        assertThatThrownBy(() ->
+                new ClosingPrices(all)
+            )
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("more than one closing price")
+            .hasMessageContaining("2027-03-19");
     }
 }
