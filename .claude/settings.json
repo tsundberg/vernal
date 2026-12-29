@@ -10,8 +10,12 @@
       "Edit(/pom.xml)",
       "Edit(/varar.config.json)",
       "Bash(git commit *)",
+      "Bash(git -C * commit)",
+      "Bash(git -C * commit *)"
+    ],
+    "deny": [
       "Bash(git push *)",
-      "Bash(git -C * commit *)",
+      "Bash(git -C * push)",
       "Bash(git -C * push *)"
     ]
   }
