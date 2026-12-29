@@ -22,7 +22,9 @@ commits="$(git rev-list "$range")"
 
 offenders=""
 for c in $commits; do
-  if git log -1 --format=%B "$c" | grep -qiE "$pattern"; then
+  # A failing git command inside the if would not stop the script.
+  message="$(git log -1 --format=%B "$c")"
+  if grep -qiE "$pattern" <<< "$message"; then
     offenders="$offenders\n  $(git log -1 --format='%h %s' "$c")"
   fi
 done
