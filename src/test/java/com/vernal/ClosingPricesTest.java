@@ -68,6 +68,25 @@ class ClosingPricesTest {
     }
 
     @Test
+    void should_count_one_calendar_month_back_after_february() {
+        Ticker ticker = new Ticker("EXAMPLE.ST");
+        LocalDate today = LocalDate.of(2027, 3, 22);
+        LocalDate oneMonthAgo = LocalDate.of(2027, 2, 22);
+        LocalDate fridayBefore = LocalDate.of(2027, 2, 19);
+        Price monthPrice = new Price(new BigDecimal("210.00"));
+        Price fridayPrice = new Price(new BigDecimal("205.00"));
+        ClosingPrice monthClosing = new ClosingPrice(oneMonthAgo, monthPrice);
+        ClosingPrice fridayClosing = new ClosingPrice(fridayBefore, fridayPrice);
+        List<ClosingPrice> all = List.of(fridayClosing, monthClosing);
+        ClosingPrices closingPrices = new ClosingPrices(ticker, all);
+        PriceOneMonthAgo expected = new PriceOneMonthAgo(monthClosing);
+
+        PriceOneMonthAgo actual = closingPrices.oneMonthBefore(today);
+
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test
     void should_reject_two_prices_for_the_same_date() {
         Ticker ticker = new Ticker("EXAMPLE.ST");
         LocalDate friday = LocalDate.of(2027, 3, 19);
