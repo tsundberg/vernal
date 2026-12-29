@@ -44,6 +44,8 @@ Never declare work done without a green `./mvnw test` and a green smoke script.
 - Use absolute paths or flags such as `git -C` and `./mvnw -f` instead of `cd` in compound commands.
 - `holdings.csv` and `innehav.csv` are private and ignored by git. Never copy their contents into tests, oaths, docs or
   messages.
+- The files in `prices/` are Nasdaq's data and ignored by git. Never copy rows from them into tests, oaths, docs or
+  messages. Make up rows in the same format instead. Cause: the rule about private files didn't mention them.
 
 ## Changing the rules
 
