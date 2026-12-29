@@ -34,4 +34,14 @@ class MoneyTest {
 
         assertThat(actual).isEqualTo(expected);
     }
+
+    @Test
+    void should_keep_all_decimals() {
+        BigDecimal kronor = new BigDecimal("31.450327");
+        Money money = new Money(kronor);
+
+        BigDecimal actual = money.kronor();
+
+        assertThat(actual).isEqualTo(kronor);
+    }
 }
