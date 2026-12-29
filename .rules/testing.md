@@ -47,11 +47,11 @@ assertThatThrownBy(() ->
 ## Test doubles
 
 - No mocking framework. Use real objects.
-- Fake only the thinnest class that talks to something outside Vernal, such as a source of stock prices. Write the fake
-  by hand. It may stay for good.
-- Never call Yahoo during development or in the build: not from a test, an oath, a script or the shell. Only the user
-  calls it, by running Vernal. The class that talks to Yahoo takes a ticker and returns the answer as text, and nothing
-  more. Replace it with a stub that returns a short, handwritten answer. Ask first if the real service must be checked.
+- Fake only the thinnest class that talks to something outside Vernal. Write the fake by hand. It may stay for good.
+- Never fetch prices from a website during development or in the build, neither from Yahoo nor from Nasdaq: not from a
+  test, an oath, a script or the shell. The user downloads the files by hand. Tests read made-up files in the same
+  format, and the build has to work without `prices/`. Cause: Yahoo's terms don't allow programs to collect data, see
+  ADR 0005.
 - A stub for a Vernal class that does not exist yet is a stepping stone. The feature is not done while it remains.
 
 ## Edge cases to consider

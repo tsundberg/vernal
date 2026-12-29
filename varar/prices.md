@@ -45,20 +45,20 @@ A stock with the same prices and no dividends has a momentum of 5.00 %.
 
 A stock with its first closing price on 2026-09-01 is left out on 2027-04-20, with the message "No price 12 months ago".
 
-## Reading the answer from Yahoo
+## Reading a file from Nasdaq
 
-Yahoo sends prices with many decimals, and a price can be missing.
+The prices come from files that you download from Nasdaq, one for each stock.
+A price can have more than two decimals, and a price can be missing.
 Vernal rounds to two decimals and skips the days without a price.
 
-Yahoo answers:
+The file for a stock has these rows:
 
-```json
-{"chart": {"result": [{
-  "meta": {"currency": "SEK", "symbol": "VOLV-B.ST"},
-  "timestamp": [1805443200, 1805702400, 1808204400],
-  "events": {"dividends": {"1807167600": {"amount": 5.0, "date": 1807167600}}},
-  "indicators": {"quote": [{"close": [209.99998474121094, null, 220.0]}]}
-}], "error": null}}
+```text
+sep=;
+Date;Bid;Ask;Opening price;High price;Low price;Closing price;Average price;Total volume;Turnover;Trades
+2027-04-20;219.90;220.10;218.00;221.00;217.50;220.00;219.4125;"100100";"21,963,191.25";"1250"
+2027-03-22;;;;;;;;;;
+2027-03-19;209.90;210.10;208.00;211.00;207.50;209.996;209.5000;"80000";"16,760,000.00";950
 ```
 
-The closing price on 2027-03-19 is 210.00 SEK, there is no closing price on 2027-03-22, and the dividend on 2027-04-08 is 5.00 SEK.
+The closing price on 2027-03-19 is 210.00 SEK and there is no closing price on 2027-03-22.
